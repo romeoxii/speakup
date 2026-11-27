@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
+dist/
+dist-ssr/
+public/build/
+public/hot
+public/fonts-manifest.dev.json
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+auth.json
+
+# Laravel caches, logs, generated files
+*.log
+.phpunit.result.cache
+.phpunit.cache/
+.phpactor.json
+storage/*.key
+storage/pail
+public/storage/
+_ide_helper.php
+
+# Databases
+*.sqlite
+*.sqlite-journal
+
+# Local dev / editor / OS files
+.DS_Store
+Thumbs.db
+*.local
+.idea/
+.vscode/
+.cursor/
+.fleet/
+.zed/
+.nova/
+.codex/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+Homestead.json
+Homestead.yaml
+
+# Local-only files (never pushed)
+understand.md
+image.png

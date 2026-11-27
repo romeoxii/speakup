@@ -43,15 +43,15 @@ export default function HrConcernDetailPage() {
   })
 
   if (isLoading) {
-    return <Layout><div className="h-64 bg-gray-200 rounded-lg animate-pulse" /></Layout>
+    return <Layout><div className="max-w-3xl mx-auto h-64 bg-gray-200 rounded-lg animate-pulse" /></Layout>
   }
 
   if (error instanceof ApiError && error.status === 403) {
-    return <Layout><div className="text-center py-12 text-red-600">You don't have permission to view this concern.</div></Layout>
+    return <Layout><div className="max-w-3xl mx-auto text-center py-12 text-red-600">You don't have permission to view this concern.</div></Layout>
   }
 
   if (isError) {
-    return <Layout><div className="text-center py-12 text-red-600">Failed to load concern.</div></Layout>
+    return <Layout><div className="max-w-3xl mx-auto text-center py-12 text-red-600">Failed to load concern.</div></Layout>
   }
 
   const concern = data?.data
@@ -59,11 +59,12 @@ export default function HrConcernDetailPage() {
 
   return (
     <Layout>
+      <div className="max-w-3xl mx-auto">
       <div className="mb-4">
         <Link to="/hr" className="text-sm text-indigo-600 hover:underline">&larr; Back to dashboard</Link>
       </div>
 
-      <div className="bg-white rounded-lg border border-gray-200 p-6 max-w-3xl">
+      <div className="bg-white rounded-lg border border-gray-200 p-6">
         <div className="flex items-start justify-between gap-4 mb-4">
           <h1 className="text-2xl font-bold text-gray-900">{concern.title}</h1>
           <StatusBadge status={concern.status} />
@@ -120,6 +121,7 @@ export default function HrConcernDetailPage() {
             )}
           </div>
         </div>
+      </div>
       </div>
     </Layout>
   )

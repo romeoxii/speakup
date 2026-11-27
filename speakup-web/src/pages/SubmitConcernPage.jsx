@@ -14,7 +14,7 @@ export default function SubmitConcernPage() {
   const [success, setSuccess] = useState('')
 
   const mutation = useMutation({
-    mutationFn: () => concernApi.createConcern(title, body),
+    mutationFn: () => concernApi.createConcern(title.trim(), body.trim()),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['concerns'] })
       setTitle('')
@@ -38,6 +38,17 @@ export default function SubmitConcernPage() {
     setErrors({})
     setMessage('')
     setSuccess('')
+
+    const validationErrors = {}
+    if (!title.trim()) validationErrors.title = ['Title is required.']
+    if (!body.trim()) validationErrors.body = ['Description is required.']
+
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors)
+      setMessage('Please fill in the required fields.')
+      return
+    }
+
     mutation.mutate()
   }
 
@@ -50,7 +61,7 @@ export default function SubmitConcernPage() {
         <p className="text-sm text-gray-500 mt-1">Your concern is private and only visible to you and HR.</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-lg border border-gray-200 p-6 space-y-5">
+      <form onSubmit={handleSubmit} noValidate className="bg-white rounded-lg border border-gray-200 p-6 space-y-5">
         <div>
           <label htmlFor="title" className="block text-sm font-medium text-gray-700 mb-1">
             Title <span className="text-red-500">*</span>
@@ -59,7 +70,10 @@ export default function SubmitConcernPage() {
             id="title"
             type="text"
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={(e) => {
+              setTitle(e.target.value)
+              if (errors.title) setErrors((prev) => ({ ...prev, title: undefined }))
+            }}
             maxLength={150}
             required
             placeholder="Brief summary of your concern"
@@ -78,7 +92,10 @@ export default function SubmitConcernPage() {
           <textarea
             id="body"
             value={body}
-            onChange={(e) => setBody(e.target.value)}
+            onChange={(e) => {
+              setBody(e.target.value)
+              if (errors.body) setErrors((prev) => ({ ...prev, body: undefined }))
+            }}
             maxLength={5000}
             required
             placeholder="Describe your concern in detail..."
